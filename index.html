@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СушиКЖ — доставка роллов в Бишкеке</title>
+  <meta name="description" content="Закажите вкусные роллы с доставкой по Бишкеку. Суши, сеты, запеченные роллы. Быстрая доставка, свежие продукты." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #fefcf6; color: #1a1a1a; }
+    html { scroll-behavior: smooth; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+    .btn-primary {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(220, 38, 38, 0.35); }
+    .btn-outline {
+      background: transparent;
+      color: #dc2626;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      border: 2px solid #dc2626;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-outline:hover { background: #dc2626; color: #fff; }
+    /* header */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 999; background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid #f0e6d3;
+      padding: 12px 0;
+    }
+    .logo { font-size: 28px; font-weight: 900; color: #b91c1c; letter-spacing: -0.02em; }
+    .logo span { color: #1a1a1a; }
+    .cart-btn { position: relative; font-size: 24px; color: #1a1a1a; cursor: pointer; }
+    .cart-count {
+      position: absolute; top: -6px; right: -10px;
+      background: #dc2626; color: #fff; border-radius: 50%;
+      width: 22px; height: 22px; font-size: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    /* hero */
+    .hero {
+      padding-top: 100px; padding-bottom: 60px;
+      background: linear-gradient(135deg, #fff8f0, #fce8e0);
+      min-height: 80vh;
+      display: flex; align-items: center;
+    }
+    .hero h1 { font-size: clamp(40px, 6vw, 70px); font-weight: 900; line-height: 1.1; }
+    .hero h1 span { color: #b91c1c; }
+    /* product cards */
+    .product-card {
+      background: #fff; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+      transition: 0.3s; border: 1px solid #f0e6d3;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+    .product-card img { width: 100%; height: 200px; object-fit: cover; }
+    .product-card .body { padding: 16px; }
+    .product-card .name { font-weight: 700; font-size: 18px; }
+    .product-card .price { color: #b91c1c; font-weight: 800; font-size: 20px; margin: 6px 0; }
+    .product-card .desc { color: #555; font-size: 14px; }
+    /* cart side panel */
+    .cart-panel {
+      position: fixed; top: 0; right: -400px; width: 380px; height: 100%;
+      background: #fff; z-index: 1000; padding: 24px;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.08);
+      transition: 0.35s ease; overflow-y: auto;
+      border-left: 2px solid #f0e6d3;
+    }
+    .cart-panel.open { right: 0; }
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+      z-index: 999; display: none;
+    }
+    .cart-overlay.show { display: block; }
+    .cart-item { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0e6d3; }
+    .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; }
+    .cart-item .info { flex: 1; }
+    .cart-item .qty { display: flex; gap: 6px; align-items: center; }
+    .cart-item .qty button { background: #f0e6d3; border: none; width: 28px; height: 28px; border-radius: 50%; font-weight: 700; cursor: pointer; }
+    .total { font-size: 24px; font-weight: 800; margin: 16px 0; }
+    /* footer */
+    .footer { background: #1a1a1a; color: #ccc; padding: 40px 0 20px; margin-top: 60px; }
+    .footer a { color: #ddd; transition: 0.2s; }
+    .footer a:hover { color: #dc2626; }
+    /* form */
+    .form-input { width: 100%; padding: 14px 18px; border: 1px solid #ddd; border-radius: 16px; font-size: 16px; }
+    .form-input:focus { border-color: #b91c1c; outline: none; box-shadow: 0 0 0 3px rgba(220,38,38,0.1); }
+    /* responsive */
+    @media (max-width: 768px) {
+      .cart-panel { width: 100%; right: -100%; }
+      .hero { padding-top: 80px; }
+    }
+    /* fade-up animation */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f0e6d3; }
+    ::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container flex items-center justify-between">
+    <div class="logo">Суши<span>КЖ</span></div>
+    <div class="flex items-center gap-6">
+      <a href="#catalog" class="hidden md:inline font-semibold text-gray-700 hover:text-red-700">Меню</a>
+      <a href="#order" class="hidden md:inline font-semibold text-gray-700 hover:text-red-700">Доставка</a>
+      <a href="#contacts" class="hidden md:inline font-semibold text-gray-700 hover:text-red-700">Контакты</a>
+      <div class="cart-btn" id="cartToggle">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="container grid md:grid-cols-2 gap-10 items-center">
+    <div class="fade-up">
+      <div class="inline-block bg-red-100 text-red-700 px-4 py-1 rounded-full text-sm font-bold mb-4">🔥 Доставка 30-40 минут</div>
+      <h1>Самые вкусные <span>роллы</span> в Бишкеке</h1>
+      <p class="text-gray-600 text-lg mt-4 max-w-md">Свежие продукты, авторские рецепты и быстрая доставка. Попробуйте наши сеты и классические роллы.</p>
+      <div class="mt-6 flex gap-4 flex-wrap">
+        <a href="#catalog" class="btn-primary">Выбрать роллы</a>
+        <a href="#order" class="btn-outline">Оформить заказ</a>
+      </div>
+      <div class="mt-8 flex gap-6 text-sm">
+        <div><i class="fas fa-check-circle text-red-600"></i> Свежие продукты</div>
+        <div><i class="fas fa-check-circle text-red-600"></i> Бесплатная доставка от 1500 сом</div>
+      </div>
+    </div>
+    <div class="flex justify-center fade-up">
+      <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&h=600&q=80" alt="Суши" class="rounded-3xl shadow-2xl w-full max-w-sm object-cover" />
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATALOG ===== -->
+<section class="py-16" id="catalog">
+  <div class="container">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-center fade-up">Наше <span class="text-red-700">меню</span></h2>
+    <p class="text-center text-gray-500 mt-2 fade-up">Выберите свои любимые роллы и добавьте в корзину</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-10" id="productList">
+      <!-- Products will be rendered here by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== ORDER FORM ===== -->
+<section class="py-16 bg-gray-50" id="order">
+  <div class="container max-w-2xl">
+    <h2 class="text-3xl font-extrabold text-center fade-up">Оформить <span class="text-red-700">заказ</span></h2>
+    <p class="text-center text-gray-500 mt-2 fade-up">Заполните форму, и мы свяжемся с вами для подтверждения</p>
+    <div class="bg-white p-8 rounded-3xl shadow-xl mt-8 fade-up">
+      <form id="orderForm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold mb-1">Имя *</label>
+            <input type="text" id="name" class="form-input" placeholder="Айбек" required />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Телефон *</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+996 700 123 456" required />
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="block font-semibold mb-1">Адрес доставки *</label>
+          <input type="text" id="address" class="form-input" placeholder="ул. Московская, 123, кв. 5" required />
+        </div>
+        <div class="mt-4">
+          <label class="block font-semibold mb-1">Комментарий к заказу</label>
+          <textarea id="comment" rows="3" class="form-input" placeholder="Пожелания, домофон, этаж..."></textarea>
+        </div>
+        <div class="mt-6 flex justify-between items-center">
+          <div class="font-bold text-xl">Сумма: <span id="orderTotal">0</span> сом</div>
+          <button type="submit" class="btn-primary">Заказать</button>
+        </div>
+        <div id="orderStatus" class="mt-4 text-center font-semibold"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="py-16" id="contacts">
+  <div class="container">
+    <h2 class="text-3xl font-extrabold text-center fade-up">Наши <span class="text-red-700">контакты</span></h2>
+    <div class="grid md:grid-cols-2 gap-8 mt-10 fade-up">
+      <div>
+        <p class="flex items-center gap-3 text-lg"><i class="fas fa-map-marker-alt text-red-600 w-6"></i> ул. А.Наваи 109, Бишкек</p>
+        <p class="flex items-center gap-3 text-lg mt-3"><i class="fas fa-phone-alt text-red-600 w-6"></i> +996 999 997 689</p>
+        <p class="flex items-center gap-3 text-lg mt-3"><i class="fas fa-clock text-red-600 w-6"></i> Пн-Вс: 10:00 – 23:00</p>
+        <p class="flex items-center gap-3 text-lg mt-3"><i class="fas fa-envelope text-red-600 w-6"></i> sushi.kj@mail.com</p>
+        <div class="flex gap-4 mt-6">
+          <a href="#" class="text-2xl text-gray-600 hover:text-red-600"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-2xl text-gray-600 hover:text-red-600"><i class="fab fa-telegram"></i></a>
+          <a href="#" class="text-2xl text-gray-600 hover:text-red-600"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="h-64 rounded-2xl overflow-hidden shadow-lg">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.8!2d74.5!3d42.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x389eb7e8f8a3d8f9%3A0x8e8f8e8f8e8f8e8f!2z0YPQuy4g0JAu0J3QsNCy0LDRliAxMDksINCR0LjRhdC60LXQug!5e0!3m2!1sru!2skg!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-white text-2xl font-bold">Суши<span class="text-red-500">КЖ</span></h3>
+        <p class="mt-2 text-sm">Доставка суши и роллов по Бишкеку. Всегда свежие продукты и быстрая доставка.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-2">Контакты</h4>
+        <p><i class="fas fa-phone-alt text-red-500 w-5"></i> +996 999 997 689</p>
+        <p><i class="fas fa-envelope text-red-500 w-5"></i> sushi.kj@mail.com</p>
+        <p><i class="fas fa-map-marker-alt text-red-500 w-5"></i> ул. А.Наваи 109</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-2">Режим работы</h4>
+        <p>Пн-Вс: 10:00 – 23:00</p>
+        <p>Доставка: 30-40 минут</p>
+        <p class="mt-2">Бесплатная доставка от 1500 сом</p>
+      </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-400">
+      © 2025 СушиКЖ. Все права защищены.
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CART PANEL ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Корзина</h2>
+    <button id="closeCart" class="text-2xl">&times;</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total">Итого: <span id="cartTotal">0</span> сом</div>
+  <a href="#order" class="btn-primary w-full block text-center mt-4" onclick="closeCart()">Оформить заказ</a>
+</div>
+
+<!-- ============================== SCRIPTS ============================== -->
+<script>
+  // ===== DATA =====
+  const products = [
+    { id: 1, name: 'Филадельфия', desc: 'Лосось, сливочный сыр, огурец', price: 450, img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=400&h=300&q=80' },
+    { id: 2, name: 'Калифорния', desc: 'Краб, авокадо, огурец, икра тобико', price: 420, img: 'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=400&h=300&q=80' },
+    { id: 3, name: 'Запечённый с лососем', desc: 'Лосось, сливочный сыр, соус унаги', price: 480, img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&h=300&q=80' },
+    { id: 4, name: 'Спайси тунец', desc: 'Тунец, острый соус, огурец', price: 460, img: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=400&h=300&q=80' },
+    { id: 5, name: 'Сет классический', desc: 'Филадельфия, Калифорния, 2 шт.', price: 850, img: 'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=400&h=300&q=80' },
+    { id: 6, name: 'Сет запечённый', desc: 'Запечённый с лососем, запечённый с угрём', price: 920, img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&h=300&q=80' },
+    { id: 7, name: 'Ролл с угрём', desc: 'Угорь, огурец, соус унаги', price: 490, img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&h=300&q=80' },
+    { id: 8, name: 'Суши сет (6 шт.)', desc: '6 шт. суши с лососем, тунцом, креветкой', price: 780, img: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=400&h=300&q=80' }
+  ];
+
+  // ===== CART STATE =====
+  let cart = [];
+  const cartCount = document.getElementById('cartCount');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const orderTotalEl = document.getElementById('orderTotal');
+
+  function updateCartUI() {
+    const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartCount.textContent = totalItems;
+
+    if (cart.length === 0) {
+      cartItemsEl.innerHTML = '<p class="text-gray-500">Корзина пуста</p>';
+      cartTotalEl.textContent = '0';
+      orderTotalEl.textContent = '0';
+      return;
+    }
+
+    let html = '';
+    let total = 0;
+    cart.forEach(item => {
+      const prod = products.find(p => p.id === item.id);
+      if (!prod) return;
+      const subtotal = prod.price * item.qty;
+      total += subtotal;
+      html += `
+        <div class="cart-item">
+          <img src="${prod.img}" alt="${prod.name}" />
+          <div class="info">
+            <div class="font-bold">${prod.name}</div>
+            <div class="text-sm text-gray-500">${prod.price} сом x ${item.qty}</div>
+            <div class="qty">
+              <button onclick="changeQty(${item.id}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <div class="font-bold text-red-700">${subtotal} сом</div>
+        </div>
+      `;
+    });
+    cartItemsEl.innerHTML = html;
+    cartTotalEl.textContent = total;
+    orderTotalEl.textContent = total;
+  }
+
+  function changeQty(id, delta) {
+    const idx = cart.findIndex(item => item.id === id);
+    if (idx === -1) return;
+    const newQty = cart[idx].qty + delta;
+    if (newQty <= 0) {
+      cart.splice(idx, 1);
+    } else {
+      cart[idx].qty = newQty;
+    }
+    updateCartUI();
+  }
+
+  function addToCart(id) {
+    const idx = cart.findIndex(item => item.id === id);
+    if (idx !== -1) {
+      cart[idx].qty += 1;
+    } else {
+      cart.push({ id, qty: 1 });
+    }
+    updateCartUI();
+    // Open cart panel
+    openCart();
+  }
+
+  // ===== CART PANEL =====
+  const cartPanel = document.getElementById('cartPanel');
+  const cartOverlay = document.getElementById('cartOverlay');
+
+  function openCart() {
+    cartPanel.classList.add('open');
+    cartOverlay.classList.add('show');
+  }
+
+  function closeCart() {
+    cartPanel.classList.remove('open');
+    cartOverlay.classList.remove('show');
+  }
+
+  document.getElementById('cartToggle').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', closeCart);
+
+  // ===== RENDER PRODUCTS =====
+  function renderProducts() {
+    const container = document.getElementById('productList');
+    container.innerHTML = '';
+    products.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card fade-up';
+      card.innerHTML = `
+        <img src="${prod.img}" alt="${prod.name}" />
+        <div class="body">
+          <div class="name">${prod.name}</div>
+          <div class="desc">${prod.desc}</div>
+          <div class="price">${prod.price} сом</div>
+          <button class="btn-primary w-full mt-2 text-sm py-2" onclick="addToCart(${prod.id})">В корзину</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+  renderProducts();
+
+  // ===== SCROLL ANIMATION =====
+  const fadeElements = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  fadeElements.forEach(el => observer.observe(el));
+
+  // ===== PHONE FORMAT =====
+  document.getElementById('phone').addEventListener('input', function() {
+    let val = this.value.replace(/\D/g, '');
+    if (val.startsWith('996')) val = val.slice(3);
+    let formatted = '+996 ';
+    if (val.length > 0) formatted += val.slice(0, 3);
+    if (val.length > 3) formatted += ' ' + val.slice(3, 6);
+    if (val.length > 6) formatted += ' ' + val.slice(6, 9);
+    this.value = formatted;
+  });
+
+  // ===== FORM SUBMIT (Google Apps Script) =====
+  // Replace with your Apps Script URL
+  const SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_APPS_SCRIPT_URL/exec';
+
+  document.getElementById('orderForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const status = document.getElementById('orderStatus');
+    status.textContent = '⏳ Отправка...';
+    status.style.color = '#b91c1c';
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const comment = document.getElementById('comment').value.trim();
+
+    if (!name || !phone || !address) {
+      status.textContent = '❌ Заполните имя, телефон и адрес!';
+      status.style.color = '#dc2626';
+      return;
+    }
+
+    // Build order details
+    let items = cart.map(item => {
+      const prod = products.find(p => p.id === item.id);
+      return prod ? `${prod.name} x${item.qty}` : null;
+    }).filter(Boolean).join(', ');
+
+    const total = cart.reduce((sum, item) => {
+      const prod = products.find(p => p.id === item.id);
+      return sum + (prod ? prod.price * item.qty : 0);
+    }, 0);
+
+    if (!items) {
+      status.textContent = '❌ Корзина пуста! Добавьте роллы.';
+      status.style.color = '#dc2626';
+      return;
+    }
+
+    const orderData = {
+      name, phone, address, comment,
+      items, total,
+      timestamp: new Date().toISOString()
+    };
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+      });
+      status.textContent = '✅ Заказ успешно оформлен! Мы свяжемся с вами.';
+      status.style.color = '#2e7d32';
+      this.reset();
+      cart = [];
+      updateCartUI();
+      closeCart();
+    } catch (err) {
+      status.textContent = '❌ Ошибка отправки. Попробуйте ещё раз.';
+      status.style.color = '#dc2626';
+    }
+  });
+
+  // ===== UPDATE ORDER TOTAL ON CART CHANGE =====
+  // already updated via updateCartUI
+</script>
+
+<!-- ===== GOOGLE APPS SCRIPT =====
+Copy this code to script.google.com
+
+var BOT_TOKEN = "YOUR_BOT_TOKEN";
+var CHAT_ID = "YOUR_CHAT_ID";
+
+function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  saveToSheet(data);
+  sendToTelegram(data);
+  return ContentService.createTextOutput(JSON.stringify({ result: "success" }));
+}
+
+function saveToSheet(data) {
+  var sheet = SpreadsheetApp.getActiveSheet();
+  if (sheet.getLastRow() == 0) {
+    sheet.appendRow(["Дата", "Имя", "Телефон", "Адрес", "Товары", "Сумма", "Комментарий"]);
+  }
+  sheet.appendRow([
+    data.timestamp, data.name, data.phone, data.address, data.items, data.total, data.comment
+  ]);
+}
+
+function sendToTelegram(data) {
+  var text = "🍣 *НОВЫЙ ЗАКАЗ!*\n\n" +
+    "👤 *Имя:* " + data.name + "\n" +
+    "📞 *Телефон:* " + data.phone + "\n" +
+    "🏠 *Адрес:* " + data.address + "\n" +
+    "📦 *Товары:* " + data.items + "\n" +
+    "💰 *Сумма:* " + data.total + " сом\n" +
+    (data.comment ? "💬 *Комментарий:* " + data.comment : "");
+  var url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+  var payload = { chat_id: CHAT_ID, text: text, parse_mode: "Markdown" };
+  UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(payload)
+  });
+}
+-->
+
+</body>
+</html>
